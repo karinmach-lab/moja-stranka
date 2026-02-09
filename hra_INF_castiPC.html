@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <title>Hádaj časti počítača</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f2f5; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        h1 { color: #2c3e50; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; width: 100%; max-width: 1000px; margin-top: 20px; }
+        
+        /* Štýl kartičky */
+        .card { width: 100%; height: 150px; perspective: 1000px; cursor: pointer; }
+        .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 10px; }
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+        
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; border-radius: 10px; font-weight: bold; }
+        
+        .card-front { background-color: #ffffff; color: #333; border: 2px solid #3498db; }
+        .card-back { background-color: #3498db; color: white; transform: rotateY(180deg); font-size: 1.2em; }
+    </style>
+</head>
+<body>
+
+    <h1>🖥️ Hádaj časti počítača</h1>
+    <p>Klikni na kartičku s definíciou, aby si zistil správnu odpoveď!</p>
+
+    <div class="grid" id="game-grid">
+        </div>
+
+    <script>
+        const data = [
+            { d: "„Mozog“ počítača, ktorý vykonáva výpočty.", a: "Procesor (CPU)" },
+            { d: "Krátkodobá pamäť pre rozpracované úlohy.", a: "RAM" },
+            { d: "Miesto pre trvalé uloženie súborov a fotiek.", a: "Pevný disk (SSD/HDD)" },
+            { d: "Spája všetky komponenty dokopy.", a: "Základná doska" },
+            { d: "Stará sa o obraz a grafiku v hrách.", a: "Grafická karta" },
+            { d: "Dodáva elektrickú energiu celému PC.", a: "Zdroj" },
+            { d: "Obal, ktorý drží všetky časti pokope.", a: "Skriňa" },
+            { d: "Zabraňuje prehriatiu súčiastok.", a: "Chladič" }
+        ];
+
+        const grid = document.getElementById('game-grid');
+
+        data.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.onclick = () => card.classList.toggle('flipped');
+            
+            card.innerHTML = `
+                <div class="card-inner">
+                    <div class="card-front">${item.d}</div>
+                    <div class="card-back">${item.a}</div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    </script>
+</body>
+</html>
